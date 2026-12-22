@@ -5,9 +5,9 @@
   </picture></a>
 </p>
 
-Oi, eu sou o Michael. Construo sistemas que tiram trabalho repetido das pessoas como painéis, automações e agentes de IA, do banco de dados à tela.
+Oi, eu sou o Michael. Trabalho com treinamento no chatPro e, quando uma tarefa se repete demais, eu acabo fazendo um sistema para cuidar dela. Já fiz para o meu time, para vendas e para o suporte.
 
-No chatPro, onde trabalho, construí sistemas para treinamento, vendas e suporte. Por fora, toco o Vitrine, meu produto de landing pages.
+Por fora, toco o Vitrine com um sócio, um construtor de landing pages. Deixei aqui embaixo um pouco de como eu penso na hora de resolver as coisas, e pode discordar à vontade.
 
 **[Ver o site](https://mikeshiryu.github.io/)** | [LinkedIn](https://www.linkedin.com/in/michael-wanderson-5aba862b7/)
 
@@ -20,13 +20,13 @@ No chatPro, onde trabalho, construí sistemas para treinamento, vendas e suporte
 
 ## Você resolveria como?
 
-Quatro problemas que apareceram nos meus projetos. Pense na sua resposta antes de abrir a minha.
+Estes quatro problemas apareceram nos meus projetos. Tente responder antes de abrir, e depois compare com o que eu fiz.
 
 <details>
-<summary><b>1. Dois contatos chegam no WhatsApp no mesmo segundo. Como garantir que cada um vá para um vendedor?</b></summary>
+<summary><b>1. Dois clientes chamam no WhatsApp no mesmo segundo. Como fazer cada um cair com um vendedor diferente?</b></summary>
 <br>
 
-Com uma trava dentro do próprio banco. Um contato escolhe por vez, e a trava se solta sozinha no fim da transação.
+Eu coloquei uma trava dentro do próprio banco. Enquanto um contato escolhe o vendedor, o outro espera a vez, e a trava se solta sozinha quando a transação termina.
 
 ```sql
 begin;
@@ -43,15 +43,15 @@ returning id;
 commit;
 ```
 
-A chamada para a plataforma de mensagens fica fora da transação, porque o banco não deve esperar a rede. Usei no [LeadFlow](https://github.com/Mikeshiryu/leadflow-showcase).
+Também deixei a chamada para a plataforma de mensagens fora da transação. Se a rede demorar, o banco não fica preso esperando. Está assim no [LeadFlow](https://github.com/Mikeshiryu/leadflow-showcase).
 
 </details>
 
 <details>
-<summary><b>2. A pesquisa precisa saber quem já respondeu, sem revelar o que cada pessoa disse. O que você guarda?</b></summary>
+<summary><b>2. A pesquisa precisa saber quem já respondeu, mas sem revelar o que a pessoa disse. O que você guarda no banco?</b></summary>
 <br>
 
-Duas tabelas que não se conhecem.
+Eu guardo em duas tabelas e não deixo nada ligando uma na outra.
 
 ```sql
 create table participacoes (
@@ -67,15 +67,15 @@ create table respostas (
 );
 ```
 
-Nenhuma coluna liga uma resposta a uma pessoa, e o resultado só abre a partir da terceira. Usei no [T&D Hub](https://github.com/Mikeshiryu/tdhub-showcase).
+Olhando o banco, você descobre que a pessoa respondeu, e só isso. Mesmo assim, com uma ou duas respostas dá para desconfiar de quem foi, então o resultado só abre a partir da terceira. Está assim no [T&D Hub](https://github.com/Mikeshiryu/tdhub-showcase).
 
 </details>
 
 <details>
-<summary><b>3. O outro sistema reenviou o mesmo chamado três vezes. Quantos cartões aparecem no quadro?</b></summary>
+<summary><b>3. O outro sistema mandou o mesmo chamado três vezes. Quantos cartões aparecem no quadro?</b></summary>
 <br>
 
-Um. Quem garante é o banco.
+Aparece um só, porque o próprio banco não aceita o segundo e aproveita para atualizar o que já existe.
 
 ```sql
 insert into chamados (setor_id, id_externo, titulo, coluna)
@@ -84,7 +84,7 @@ on conflict (setor_id, id_externo)
 do update set titulo = excluded.titulo;
 ```
 
-A coluna fica de fora da atualização de propósito: se o time já moveu o cartão, ele continua onde está. Usei no [Kanban de Suporte](https://github.com/Mikeshiryu/suporte-kanban-showcase).
+Repare que a coluna ficou de fora da atualização, e foi de propósito. Se o time já moveu o cartão, eu não quero que um reenvio jogue ele de volta para o começo. Está assim no [Kanban de Suporte](https://github.com/Mikeshiryu/suporte-kanban-showcase).
 
 </details>
 
@@ -92,7 +92,7 @@ A coluna fica de fora da atualização de propósito: se o time já moveu o cart
 <summary><b>4. Três atendimentos ficaram abertos o fim de semana inteiro. Qual é o tempo médio do time?</b></summary>
 <br>
 
-Depende de quem você deixa entrar na conta.
+Se você fizer a média direto, vai assustar todo mundo à toa. Eu separo primeiro os casos que fogem da curva.
 
 ```python
 from statistics import mean, quantiles
@@ -110,19 +110,19 @@ round(mean(normais))   # 27
 criticos               # [2880, 2910, 2965]
 ```
 
-O time leva 27 minutos, e três casos pedem uma conversa. Usei no [Dashboard de Suporte](https://github.com/Mikeshiryu/dashboard-suporte-showcase).
+O time leva 27 minutos para atender. Os três que passaram do corte eu prefiro olhar um por um. Está assim no [Dashboard de Suporte](https://github.com/Mikeshiryu/dashboard-suporte-showcase).
 
 </details>
 
 ## Principais trabalhos
 
-O código é fechado. Em cada um deixei uma demonstração para mexer, o caminho do dado e as decisões técnicas.
+O código desses sistemas é fechado, então eu não consigo mostrar. Em troca, cada repositório tem uma demonstração para você clicar em tudo, o caminho que o dado faz e o porquê das minhas escolhas.
 
-<a href="https://github.com/Mikeshiryu/tdhub-showcase"><img src="./assets/cartao-td-hub.png" width="49%" alt="T&amp;D Hub. Todo treinamento com dono, prazo e resultado"></a> <a href="https://github.com/Mikeshiryu/leadflow-showcase"><img src="./assets/cartao-leadflow.png" width="49%" alt="LeadFlow. Cada contato novo já chega com vendedor"></a>
+<a href="https://github.com/Mikeshiryu/tdhub-showcase"><img src="./assets/cartao-td-hub.png" width="49%" alt="T&amp;D Hub. O painel que eu queria ter no treinamento"></a> <a href="https://github.com/Mikeshiryu/leadflow-showcase"><img src="./assets/cartao-leadflow.png" width="49%" alt="LeadFlow. O cliente chama e já tem vendedor para atender"></a>
 
-<a href="https://github.com/Mikeshiryu/suporte-kanban-showcase"><img src="./assets/cartao-kanban-de-suporte.png" width="49%" alt="Kanban de Suporte. Chamado parado aparece para todo mundo"></a> <a href="https://github.com/Mikeshiryu/dashboard-suporte-showcase"><img src="./assets/cartao-dashboard-de-suporte.png" width="49%" alt="Dashboard de Suporte. A média do suporte parou de enganar"></a>
+<a href="https://github.com/Mikeshiryu/suporte-kanban-showcase"><img src="./assets/cartao-kanban-de-suporte.png" width="49%" alt="Kanban de Suporte. O quadro avisa quando um chamado fica para trás"></a> <a href="https://github.com/Mikeshiryu/dashboard-suporte-showcase"><img src="./assets/cartao-dashboard-de-suporte.png" width="49%" alt="Dashboard de Suporte. Um chat esquecido não estraga mais a média"></a>
 
-<a href="https://github.com/Mikeshiryu/vitrine-lp-builder-showcase"><img src="./assets/cartao-vitrine.png" width="49%" alt="Vitrine. Sua empresa publica a própria página, sem programador"></a> <a href="https://github.com/Mikeshiryu/maestro-agentes-ia"><img src="./assets/cartao-fluxo-maestro.png" width="49%" alt="Fluxo Maestro. IA testada antes de falar com cliente"></a>
+<a href="https://github.com/Mikeshiryu/vitrine-lp-builder-showcase"><img src="./assets/cartao-vitrine.png" width="49%" alt="Vitrine. Monte a página da sua empresa sem chamar programador"></a> <a href="https://github.com/Mikeshiryu/maestro-agentes-ia"><img src="./assets/cartao-fluxo-maestro.png" width="49%" alt="Fluxo Maestro. A IA só fala com cliente depois de passar na prova"></a>
 
 <img src="./assets/faixa.svg" width="100%" alt="Sistemas, automação, agentes de IA e produto">
 
@@ -131,16 +131,16 @@ O código é fechado. Em cada um deixei uma demonstração para mexer, o caminho
 <img src="./assets/adesivos.svg" width="100%" alt="Tampa de um notebook coberta de adesivos: TypeScript, JavaScript, Python, SQL, HTML, CSS, React, Next.js, Vite, Tailwind, Recharts, Node, Express, FastAPI, PostgreSQL, Supabase, Prisma, WebSocket, Edge Functions, Cloudflare Workers, pandas, Zod, Docker, Vercel, Git, GitHub Actions, Playwright, Vitest, Claude Code, Codex, MCP e Obsidian. No meio, um adesivo diz: funciona na máquina dos outros também.">
 
 <details>
-<summary><b>Onde cada linguagem entra</b></summary>
+<summary><b>O que eu faço com cada linguagem</b></summary>
 <br>
 
-| Linguagem | O que eu faço com ela |
+| Linguagem | Onde eu uso |
 |---|---|
-| TypeScript | Telas e regras do T&D Hub, do LeadFlow, do Kanban, do Dashboard e do Vitrine |
-| SQL | Permissão por linha, travas e regras que valem para qualquer acesso |
-| Python | Planilhas com pandas, indicadores e API com FastAPI |
-| JavaScript | As demonstrações e o meu site, sem biblioteca |
-| HTML e CSS | Páginas publicadas, animação e até a prova que sai da impressora |
+| TypeScript | Quase tudo que tem tela: T&D Hub, LeadFlow, Kanban, Dashboard e Vitrine |
+| SQL | O que não pode falhar eu deixo no banco, como permissão e trava |
+| Python | Para ler planilha com pandas, calcular indicador e fazer API com FastAPI |
+| JavaScript | As demonstrações e o meu site, sem nenhuma biblioteca |
+| HTML e CSS | Página, animação e até a prova que sai na impressora |
 
 </details>
 
@@ -154,13 +154,13 @@ O código é fechado. Em cada um deixei uma demonstração para mexer, o caminho
 | Servidor | Node, Express, FastAPI, Edge Functions, Cloudflare Workers e WebSocket |
 | Dados | PostgreSQL, Supabase, Prisma, pandas e Zod |
 | Qualidade e entrega | Vitest, Playwright, GitHub Actions, Docker, Vercel e Git |
-| Agentes de IA | Claude Code, Codex, MCP e Obsidian como memória |
+| Agentes de IA | Claude Code, Codex, MCP e o Obsidian para guardar as decisões |
 
 </details>
 
 ## Leve o meu modelo
 
-Trabalho com Spec-Driven Development: a especificação vem antes do código. Esta é a folha que eu preencho antes de pedir qualquer linha a um agente. Pode copiar.
+Antes de pedir código para um agente de IA, eu preencho esta folha. Parece burocracia, mas acho que poupa muito retrabalho. Se servir para você, pode copiar.
 
 ```markdown
 # Nome da entrega
@@ -169,16 +169,16 @@ Trabalho com Spec-Driven Development: a especificação vem antes do código. Es
 Quem sofre com isso hoje, em que momento e quanto custa.
 
 ## Precisa ser verdade
-- [ ] Uma frase por comportamento, que dê para conferir com sim ou não.
+- [ ] Uma frase para cada coisa que precisa funcionar, fácil de conferir com sim ou não.
 
 ## Fica de fora
-O que parece parte do pedido e não entra agora.
+O que alguém pode achar que está incluso, mas fica para depois.
 
 ## Como eu provo
 Roteiro de uso, teste automático e quem confere (nunca quem construiu).
 
 ## Dúvidas abertas
-Pergunta, quem responde e até quando.
+A pergunta, quem responde e até quando.
 ```
 
-[Ver o método com um projeto real em cada fase](https://mikeshiryu.github.io/como-eu-trabalho/#spec-driven-development)
+O nome disso é Spec-Driven Development, e no site eu [mostro cada fase com um projeto meu](https://mikeshiryu.github.io/como-eu-trabalho/#spec-driven-development).
