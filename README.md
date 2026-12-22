@@ -5,7 +5,7 @@
   </picture></a>
 </p>
 
-Oi, eu sou o Michael. Construo sistemas que tiram trabalho repetido das pessoas: painéis, automações e agentes de IA, do banco de dados à tela.
+Oi, eu sou o Michael. Construo sistemas que tiram trabalho repetido das pessoas como painéis, automações e agentes de IA, do banco de dados à tela.
 
 No chatPro, onde trabalho, construí sistemas para treinamento, vendas e suporte. Por fora, toco o Vitrine, meu produto de landing pages.
 
